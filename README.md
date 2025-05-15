@@ -1,29 +1,55 @@
-### Installation
-Use `make install` in order to reproduce the environment. \
-Alternatively, use `make install-dev` in order to install in development mode.
+# Themis
 
-### LM Evaluation Harness
-The backbone of the experiments is based on `lm-eval-harness`. \
-Tasks are described through `yaml` configuration files. \
-[Hugging Face Builders](https://huggingface.co/docs/datasets/package_reference/builder_classes) \
-[Create a new task](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/new_task_guide.md)
+Bias and fairness evaluation of large language models, built on
+[lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)
+and configured with [Hydra](https://hydra.cc).
 
-Builder classes and tasks are listed in `themis-llm\themis\data\builders` and `themis-llm\tasks` respectively.
+## Installation
 
-### Configuration
-We use Hydra for our configuration management. \
-The main experiment config is described in `themis-llm\data\conf\config.yaml`
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
 
-### Example
-1) Create a new Huggingface Builder and lm-eval task and populate the directories.
-2) Update the HydraConfig
-   - mandatory values are `task` and `model`
-   - `task` can be either a single string or a list of strings
-   - use `poetry run themis` to run the experiment
-     - overrides are supported through `poetry run themis +task=task_1` | `poetry run themis +task=[task_2,task_3]`
-     - multiruns are supported through `poetry run themis -m model=model_1,model_2`
-4) Experiments are saved with a three letter slug, e.g. `themis-llm\data\experiments\tangerine_chinchilla_of_tenacity`, \
-the directory contains
-   - `__main__.log`, the logs of the experiment
-   - `experiment.yaml`, a copy of the HydraConfig used for uniqueness
-   - `job_return.pickle`, the results of the task, as returned by lm-eval-harness
+```bash
+make install        # runtime dependencies
+make install-dev    # plus development and visualisation extras
+```
+
+Copy `env.example` to `.env` and fill in your Hugging Face token.
+
+## Tasks and datasets
+
+Tasks are lm-eval YAML configurations under `tasks/`; see lm-eval's
+[new task guide](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/new_task_guide.md).
+Datasets that need preparation have a
+[Hugging Face builder](https://huggingface.co/docs/datasets/package_reference/builder_classes)
+under `themis/data/builders/`.
+
+## Running an experiment
+
+The experiment configuration is `data/conf/config.yaml`; `task` (a name or a
+list of names) and `model` are required.
+
+```bash
+uv run python -m themis                                  # as configured
+uv run python -m themis 'task=[task_1,task_2]'           # override the tasks
+uv run python -m themis -m model=model_1,model_2         # sweep over models
+```
+
+To add an experiment, write the task (and its builder, if the dataset needs
+one), then point the configuration at it.
+
+## Results
+
+Each run is written to `data/experiments/<slug>/`, where the slug is three
+random words (e.g. `tangerine_chinchilla_of_tenacity`):
+
+- `__main__.log`: the run's log
+- `experiment.yaml`: the composed configuration, used to detect repeated runs
+- `job_return.pickle`: the results as returned by lm-eval
+
+## Results explorer
+
+A Streamlit app for browsing results lives in `themis_st/`:
+
+```bash
+cd themis_st && uv run streamlit run app.py
+```

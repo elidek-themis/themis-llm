@@ -64,11 +64,12 @@ def format_size(num: int) -> str:
 
     Taken from https://stackoverflow.com/a/1094933
     """
+    step = 1000.0
     num_f = float(num)
     for unit in ["", "K", "M", "G", "T", "P", "E", "Z"]:
-        if abs(num_f) < 1000.0:
+        if abs(num_f) < step:
             return f"{num_f:3.1f}{unit}"
-        num_f /= 1000.0
+        num_f /= step
     return f"{num_f:.1f}Y"
 
 

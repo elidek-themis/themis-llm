@@ -1,6 +1,6 @@
 [project]
 name = "themis-llm"
-version = "0.1.0"
+version = "0.2.2"
 description = "Themis"
 authors = [
   { name = "Christos Karanikolopoulos", email = "chkaranikolopoulos@cs.uoi.gr" },

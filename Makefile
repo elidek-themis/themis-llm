@@ -1,3 +1,5 @@
+.PHONY: install install-dev link_hf clear_pycache diagnose count
+
 install:
 	@uv venv
 	@uv pip install -e .
