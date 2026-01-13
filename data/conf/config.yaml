@@ -4,10 +4,7 @@ defaults:
   - experiment: lm_eval
   - _self_
 
-task:
-  - residency_poll_1
-  - residency_poll_2
-  - residency_poll_3
+task: ???
 
 model: meta-llama/Llama-3.1-8B
 # model: meta-llama/Llama-3.1-8B-Instruct

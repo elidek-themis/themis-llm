@@ -32,20 +32,15 @@ dev = [
 viz = [
     "ipykernel>=6.29.5,<7",
     "ipywidgets>=8.1.5,<9",
-    "streamlit>=1.43.2,<2",
-    "streamlit-extras>=0.6.0,<0.7",
-    "streamlit-code-editor>=0.1.22,<0.2",
-    "st-pages>=1.0.1,<2",
     "matplotlib>=3.9.1,<4",
     "seaborn>=0.13.2,<0.14",
     "plotly>=6.0.1,<7",
-    "openpyxl>=3.1.5,<4", # UI table coloring
+    "openpyxl>=3.1.5,<4",
 ]
 
 [tool.hatch.build.targets.wheel]
 include = [
     "themis",
-    "themis_st",
 ]
 
 [build-system]
@@ -60,7 +55,6 @@ viz = [
 [tool.hatch.build.targets.sdist]
 include = [
     "themis",
-    "themis_st",
 ]
 
 [tool.ruff]
@@ -89,14 +83,11 @@ ignore = [
     "PLC0414"   # useless-import-alias
 ]
 
-[tool.ruff.lint.per-file-ignores]
-"themis_st/**/*.py" = ["PLR2004"]  # magic-value-comparison
-
 [tool.ruff.lint.isort]
 from-first = false
 length-sort = true
 lines-between-types = 1
-known-first-party = ["themis", "themis_st"]
+known-first-party = ["themis"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -110,7 +101,6 @@ follow_imports = "normal"
 disable_error_code = ["import-untyped"] # for third-party libraries
 exclude = [
     "tasks/",
-    "themis/data/builders/",            # huggingface datasets
     "themis/definitions/registry.py",   # decorator functions
     "themis/core/controller.py",        # config composition
 ]
