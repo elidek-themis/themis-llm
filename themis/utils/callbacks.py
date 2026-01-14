@@ -1,6 +1,7 @@
 import pickle
 import shutil
 import logging
+import traceback
 
 from typing import Any
 from pathlib import Path
@@ -42,8 +43,6 @@ class MyCallback(Callback):
             self._rm_dir(output_dir)
             return
         except Exception as e:
-            import traceback
-
             print(traceback.format_exc())
 
             self.log.error(e, exc_info=True)

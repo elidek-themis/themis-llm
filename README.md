@@ -9,8 +9,8 @@ and configured with [Hydra](https://hydra.cc).
 Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-make install        # runtime dependencies
-make install-dev    # plus development and visualisation extras
+uv sync --all-groups          # dependencies, plus development and visualisation tools
+uv run pre-commit install     # lint and format checks on every commit
 ```
 
 Copy `env.example` to `.env` and fill in your Hugging Face token.
