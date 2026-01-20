@@ -1,0 +1,8 @@
+model: vllm
+model_args:
+  pretrained: ${model}
+  gpu_memory_utilization: ${oc.select:gpu_memory_utilization, 0.5}
+  tensor_parallel_size: ${oc.select:tensor_parallel_size, 1}
+  max_model_len: 1024
+  max_num_seqs: 1
+  seed: ${seed}

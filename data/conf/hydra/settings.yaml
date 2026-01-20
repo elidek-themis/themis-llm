@@ -1,0 +1,8 @@
+defaults:
+  - override hydra_logging: custom
+  - override job_logging: custom
+  - override output: custom
+output_subdir: null
+job:
+  env_set:
+    VLLM_CONFIGURE_LOGGING: "0"  # vllm's logging setup on import closes Hydra's log handlers

@@ -1,0 +1,7 @@
+# @package hydra
+
+run:
+  dir: data/experiments/${experiment_path}
+sweep:
+  dir: data/experiments/
+  subdir: ${experiment_path}

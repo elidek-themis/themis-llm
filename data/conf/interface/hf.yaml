@@ -1,0 +1,6 @@
+model: hf
+model_args:
+  pretrained: ${model}
+  device_map: auto
+  dtype: ${oc.select:dtype, auto}
+  parallelize: ${oc.select:parallelize, false}

@@ -1,0 +1,66 @@
+_target_: lm_eval.config.evaluate_config.EvaluatorConfig
+_convert_: all
+
+# Core evaluation parameters
+config: null                                                        # Path to YAML config file
+model: ${interface.model}                                           # Name of model e.g. 'hf'
+model_args: ${oc.select:interface.model_args,null}                  # Arguments for model initialization
+tasks: ${tasks}                                                     # Comma-separated list of task names to evaluate
+
+# Few-shot and batching
+num_fewshot: ${oc.select:num_fewshot,null}                          # Number of examples in few-shot context
+batch_size: ${oc.select:batch_size, 1}                              # Batch size for evaluation
+max_batch_size: ${oc.select:max_batch_size,null}                    # Maximum batch size for auto batching
+
+# Device
+device: ${oc.select:device,null}                                    # Device to use (e.g. cuda, cuda:0, cpu)
+
+# Data sampling and limiting
+limit: ${oc.select:limit, null}                                     # Limit number of examples per task
+samples: ${oc.select:samples,null}                                  # dict, JSON string or path to JSON file with doc indices
+
+# Caching
+use_cache: ${oc.select:cache, null}                                 # Path to sqlite db file for caching model outputs
+cache_requests: ${oc.select:cache_requests,"true"}                  # Cache dataset requests: true/refresh/delete
+
+# Output and logging flags
+check_integrity: ${oc.select:check_integrity,false}                 # Run test suite for tasks
+write_out: true                                                     # Print prompts for first few documents
+log_samples: ${oc.select:log_samples, true}                         # Save model outputs and inputs
+output_path: ${hydra:run.dir}                                       # Dir path where result metrics will be saved
+predict_only: false                                                 # Only save model outputs, don't evaluate metrics. Use with log_samples.
+
+# Chat and instruction handling
+system_instruction: ${oc.select:system_instruction,null}            # Custom System instruction to add
+apply_chat_template: ${oc.select:apply_chat_template, false}        # Apply chat template to prompt. Either True, or a string identifying the tokenizer template.
+fewshot_as_multiturn: ${oc.select:fewshot_as_multiturn,null}        # Use fewshot as multi-turn conversation. Defaults to True when apply_chat_template is set.
+
+# Configuration display
+show_config: ${oc.select:show_config,false}                         # Show full config at end of evaluation
+
+# External tasks and generation
+include_path: tasks                                                 # Additional dir path for external tasks
+gen_kwargs: {}                                                      # Arguments for model generation. Will update Task defaults
+
+# Logging and verbosity
+verbosity: ${oc.select:verbosity,null}                              # Logging verbosity level
+
+# External integrations
+wandb_args: {}                                                      # Arguments for wandb.init
+wandb_config_args: {}                                               # Arguments for wandb.config.update
+
+# Reproducibility
+seed:                                                               # Seeds for random, numpy, torch, fewshot (random)
+  - ${seed}
+  - ${seed}
+  - ${seed}
+  - ${seed}
+
+# Security
+trust_remote_code: ${oc.select:trust_remote_code,false}             # Trust remote code for HF datasets
+confirm_run_unsafe_code: ${oc.select:confirm_run_unsafe_code,false} # Confirm understanding of unsafe code risks (for code tasks that executes arbitrary Python)
+
+# Internal metadata
+metadata:                                                           # Additional metadata for tasks that require it
+  model: ${model}
+  tasks: ${tasks}

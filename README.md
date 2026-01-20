@@ -22,22 +22,18 @@ Tasks are lm-eval YAML configurations under `tasks/`; see lm-eval's
 
 ## Running an experiment
 
-The experiment configuration is `data/conf/config.yaml`; `task` (a name or a
-list of names) and `model` are required.
+The experiment configuration is `data/conf/eval.yaml`; `model` (a Hugging Face
+model id) and `tasks` (a name or a list of names) are required.
 
 ```bash
-uv run python -m themis task=task_1                           # one task
-uv run python -m themis 'task=[task_1,task_2]'                # several tasks
-uv run python -m themis -m task=task_1 model=model_1,model_2  # sweep over models
+uv run themis model=meta-llama/Llama-3.1-8B tasks=task_1           # one task
+uv run themis model=meta-llama/Llama-3.1-8B 'tasks=[task_1,task_2]'  # several tasks
+uv run themis model=meta-llama/Llama-3.1-8B tasks=task_1 interface=vllm_lite
 ```
 
-To add an experiment, write the task, then point the configuration at it.
+Any field of lm-eval's `EvaluatorConfig` can be overridden under `cli`, e.g.
+`cli.limit=10`. Add `hydra=debug` for verbose logs without an output directory.
 
 ## Results
 
-Each run is written to `data/experiments/<slug>/`, where the slug is three
-random words (e.g. `tangerine_chinchilla_of_tenacity`):
-
-- `__main__.log`: the run's log
-- `experiment.yaml`: the composed configuration, used to detect repeated runs
-- `job_return.pickle`: the results as returned by lm-eval
+Each run logs to `data/experiments/<model>/<tasks>/logs.log`.
