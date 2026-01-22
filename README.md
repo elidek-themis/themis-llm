@@ -36,4 +36,10 @@ Any field of lm-eval's `EvaluatorConfig` can be overridden under `cli`, e.g.
 
 ## Results
 
-Each run logs to `data/experiments/<model>/<tasks>/logs.log`.
+Each run is written to `data/experiments/<model>/<tasks>/`:
+
+- `logs.log`: the run's log
+- `results.json`: the metrics and configuration lm-eval returns
+- `samples_<task>.jsonl`: every request and response of a task, one per line
+
+A failed run's directory is removed, unless it holds the results of an earlier run.

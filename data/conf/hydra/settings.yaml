@@ -2,6 +2,7 @@ defaults:
   - override hydra_logging: custom
   - override job_logging: custom
   - override output: custom
+  - override callbacks: store
 output_subdir: null
 job:
   env_set:

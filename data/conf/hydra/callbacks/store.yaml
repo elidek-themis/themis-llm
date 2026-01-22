@@ -1,0 +1,2 @@
+store_json:
+  _target_: themis.hydra.JSONCallback
