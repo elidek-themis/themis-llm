@@ -12,6 +12,7 @@ dependencies = [
     "python-dotenv>=1.0.1,<2",
     "hydra-core>=1.3.2,<2",
     "rich>=13.9.4,<14",
+    "pandas>=2.3.3",
     "lm-eval[hf,vllm]",
 ]
 
@@ -40,4 +41,4 @@ packages = ["themis"]
 environments = ["sys_platform == 'linux'"]
 
 [tool.uv.sources]
-lm-eval = { git = "https://github.com/EleutherAI/lm-evaluation-harness", rev = "3ac28fc5782dc1b3cc62ae4337b1aaf8d0065bef" }
+lm-eval = { git = "https://github.com/EleutherAI/lm-evaluation-harness", rev = "20790780094a78d542b319bb8c98ca27fe31c13e" }
