@@ -1,0 +1,10 @@
+# @package _global_
+
+models:
+  base:
+    path: allenai/OLMo-2-0325-32B
+    apply_chat_template: false
+
+  instruct:
+    path: allenai/OLMo-2-0325-32B-Instruct
+    apply_chat_template: true

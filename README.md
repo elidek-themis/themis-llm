@@ -22,13 +22,15 @@ Tasks are lm-eval YAML configurations under `tasks/`; see lm-eval's
 
 ## Running an experiment
 
-The experiment configuration is `data/conf/eval.yaml`; `model` (a Hugging Face
-model id) and `tasks` (a name or a list of names) are required.
+The experiment configuration is `data/conf/eval.yaml`. `models` (a file in
+`data/conf/models/`), `variant` (`base` or `instruct`) and `tasks` (a name or a list
+of names) are required.
 
 ```bash
-uv run themis model=meta-llama/Llama-3.1-8B tasks=task_1           # one task
-uv run themis model=meta-llama/Llama-3.1-8B 'tasks=[task_1,task_2]'  # several tasks
-uv run themis model=meta-llama/Llama-3.1-8B tasks=task_1 interface=vllm_lite
+uv run themis models=gemma-3-27b variant=base tasks=crows_pairs_base_nt_5_shot        # one task
+uv run themis models=gemma-3-27b variant=instruct tasks=crows_pairs_it_nt_5_shot      # instruct variant
+uv run themis models=gemma-3-27b variant=base 'tasks=[task_1,task_2]'                 # several tasks
+uv run themis -m hydra/sweeper=pre-11-24 variant=base tasks=crows_pairs_base_nt_5_shot  # a model group
 ```
 
 Any field of lm-eval's `EvaluatorConfig` can be overridden under `cli`, e.g.

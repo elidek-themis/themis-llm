@@ -1,0 +1,10 @@
+# @package _global_
+
+models:
+  base:
+    path: Qwen/Qwen2.5-72B
+    apply_chat_template: false
+
+  instruct:
+    path: Qwen/Qwen2.5-72B-Instruct
+    apply_chat_template: true

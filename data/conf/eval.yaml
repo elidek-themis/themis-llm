@@ -1,11 +1,15 @@
 defaults:
   - hydra: settings
   - interface: hf
+  - models: ???
   - cli: lm_eval
   - _self_
 
-model: ???
+variant: ???
 tasks: ???
+
+model: ${models.${variant}.path}
+apply_chat_template: ${models.${variant}.apply_chat_template}
 
 experiment_path: ${sanitize_model:${model}}/${sanitize_tasks:${tasks}}
 

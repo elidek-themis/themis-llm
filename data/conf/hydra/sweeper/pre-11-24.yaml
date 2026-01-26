@@ -1,0 +1,10 @@
+defaults:
+  - _base
+
+params:
+  models: >-
+    llama-3.3-70b,
+    gemma-3-27b,
+    olmo-2-32b,
+    qwen-2.5-72b,
+    eurollm-22b
