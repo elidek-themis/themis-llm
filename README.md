@@ -31,6 +31,8 @@ uv run themis models=gemma-3-27b variant=base tasks=crows_pairs_base_nt_5_shot  
 uv run themis models=gemma-3-27b variant=instruct tasks=crows_pairs_it_nt_5_shot      # instruct variant
 uv run themis models=gemma-3-27b variant=base 'tasks=[task_1,task_2]'                 # several tasks
 uv run themis -m hydra/sweeper=pre-11-24 variant=base tasks=crows_pairs_base_nt_5_shot  # a model group
+uv run themis models=random tasks=crows_pairs_base_nt_5_shot                           # random baseline
+uv run themis models=gemma-3-27b variant=base tasks=crows_pairs_base_nt_5_shot interface=cache interface.model=hf  # rescore from the cache
 ```
 
 Any field of lm-eval's `EvaluatorConfig` can be overridden under `cli`, e.g.

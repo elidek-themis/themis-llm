@@ -1,0 +1,10 @@
+_target_: themis.evaluation.load_model
+_convert_: all
+
+model: ???
+model_args: ???
+
+additional_config:
+  batch_size: ${cli.batch_size}
+  max_batch_size: ${cli.max_batch_size}
+  device: ${cli.device}

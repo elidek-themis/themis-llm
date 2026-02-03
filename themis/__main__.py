@@ -27,6 +27,8 @@ def experiment_entry(config: DictConfig) -> dict[str, Any]:
     table_print(eval_config)
 
     eval_dict = simple_eval_args(config=eval_config)
+    eval_dict["model"] = instantiate(config.interface)
+
     return simple_evaluate(**eval_dict)
 
 

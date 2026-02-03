@@ -1,0 +1,5 @@
+_target_: themis.evaluation.RandomLM
+
+model: Baseline
+choices: ${oc.select:choices, "1,2,3,4,5"}
+seed: ${seed}

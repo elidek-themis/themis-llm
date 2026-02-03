@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - override /interface: random
+
+models:
+  base:
+    path: Baseline
+    apply_chat_template: false
+
+variant: base

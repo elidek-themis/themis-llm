@@ -1,0 +1,6 @@
+_target_: themis.evaluation.CacheLM
+
+model: ???  # the backend whose cache to answer from, hf or vllm
+
+model_args:
+  pretrained: ${model}

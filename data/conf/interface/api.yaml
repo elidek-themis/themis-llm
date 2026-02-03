@@ -1,3 +1,6 @@
+defaults:
+  - singleton
+
 model: local-completions
 model_args:
   pretrained: ${model}

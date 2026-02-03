@@ -1,3 +1,6 @@
+defaults:
+  - singleton
+
 model: hf
 model_args:
   pretrained: ${model}

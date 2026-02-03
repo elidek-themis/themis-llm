@@ -8,6 +8,8 @@ notebooks/proto*
 .venv
 .vscode
 .ruff_cache
+.eval_cache
+offload
 
 # Python-generated files
 __pycache__/

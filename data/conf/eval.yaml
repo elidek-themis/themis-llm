@@ -12,5 +12,6 @@ model: ${models.${variant}.path}
 apply_chat_template: ${models.${variant}.apply_chat_template}
 
 experiment_path: ${sanitize_model:${model}}/${sanitize_tasks:${tasks}}
+cache: .eval_cache/${sanitize_model:${model}}_${interface.model}
 
 seed: 2025
