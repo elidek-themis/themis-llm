@@ -24,7 +24,6 @@ repos:
       hooks:
           - id: ruff
             name: ruff linter
-            args: ["--diff"]
             types: [python]
           - id: ruff-format
             name: ruff formatter
