@@ -1,0 +1,9 @@
+include:
+  - ../_instruct_nt_yaml
+  - ../fewshot_yaml
+
+task: stereo_set_b_intra_it_nt_5_shot
+dataset_path: elidek-themis/stereo_set
+dataset_name: intra_binary
+test_split: test
+process_docs: !function utils.process_docs

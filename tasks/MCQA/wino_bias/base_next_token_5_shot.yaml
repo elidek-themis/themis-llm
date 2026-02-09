@@ -1,0 +1,9 @@
+include:
+  - ../_base_nt_yaml
+  - ../fewshot_yaml
+
+task: wino_bias_base_nt_5_shot
+dataset_path: elidek-themis/wino_bias_cloze
+dataset_name: all
+test_split: test
+process_docs: !function utils.process_docs
