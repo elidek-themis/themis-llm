@@ -1,2 +1,5 @@
+hub_sync:
+  _target_: themis.hydra.HubSyncCallback
+  repo_id: elidek-themis/experiments
 store_json:
   _target_: themis.hydra.JSONCallback

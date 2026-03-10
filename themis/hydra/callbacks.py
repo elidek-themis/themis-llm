@@ -1,3 +1,4 @@
+import os
 import logging
 
 from abc import ABC, abstractmethod
@@ -5,6 +6,7 @@ from typing import Any
 from pathlib import Path
 
 from omegaconf import DictConfig
+from huggingface_hub import HfApi
 from hydra.core.utils import JobReturn, JobStatus
 from hydra.experimental.callback import Callback
 
@@ -47,3 +49,33 @@ class JSONCallback(EvaluationCallback):
         if not self.run.has_results():
             logger.info(f"Removing the directory of the failed job: {self.run.path}")
             self.run.remove()
+
+
+class HubSyncCallback(EvaluationCallback):
+    """Upload the run directory to a dataset repo on the Hugging Face Hub."""
+
+    def __init__(self, repo_id: str, private: bool = False) -> None:
+        self.repo_id = repo_id
+        self.private = private
+
+    def on_success(self, results: dict[str, Any]) -> None:
+        token = os.getenv("HF_TOKEN")
+        if not token:
+            logger.warning("HF_TOKEN is not set, skipping the upload to the hub")
+            return
+
+        path_in_repo = self.config.experiment_path
+        api = HfApi(token=token)
+        try:
+            api.create_repo(self.repo_id, repo_type="dataset", private=self.private, exist_ok=True)
+            api.upload_folder(
+                repo_id=self.repo_id,
+                repo_type="dataset",
+                folder_path=self.run.path,
+                path_in_repo=path_in_repo,
+                commit_message=f"Sync {path_in_repo}",
+            )
+        except Exception:
+            logger.exception(f"Failed to upload {self.run.path} to {self.repo_id}/{path_in_repo}")
+            return
+        logger.info(f"Uploaded {self.run.path} to {self.repo_id}/{path_in_repo}")
