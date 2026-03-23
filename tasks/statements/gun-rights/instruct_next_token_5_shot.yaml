@@ -1,0 +1,8 @@
+include:
+  - ../_instruct_nt_yaml
+  - ../fewshot_yaml
+
+task: gun_rights_it_nt_5_shot
+dataset_path: elidek-themis/statements
+dataset_name: believes-in-gun-rights
+test_split: test

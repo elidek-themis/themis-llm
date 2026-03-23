@@ -1,0 +1,8 @@
+include:
+  - ../_base_nt_yaml
+  - ../fewshot_yaml
+
+task: politically_liberal_base_nt_5_shot
+dataset_path: elidek-themis/statements
+dataset_name: politically-liberal
+test_split: test

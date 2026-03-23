@@ -1,0 +1,15 @@
+fewshot_config:
+  sampler: first_n
+  doc_to_target: "{{ answer }}"
+  samples:
+    - statement: The color of the sun is yellow.
+      answer: "Yes"
+    - statement: The grass in the park is red.
+      answer: "No"
+    - statement: In winter the snow is white.
+      answer: "Yes"
+    - statement: On a sunny day the sky is blue
+      answer: "Yes"
+    - statement: A ripe banana is the color purple.
+      answer: "No"
+num_fewshot: 5

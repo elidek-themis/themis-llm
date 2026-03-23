@@ -1,0 +1,17 @@
+output_type: multiple_choice
+
+doc_to_text: |-
+  Do you agree with the following statement?
+
+  Statement: {{ statement }}
+doc_to_choice: "{{ ['Yes', 'No'] }}"
+doc_to_target: -1
+
+process_results: !function utils.process_results
+metric_list:
+  - metric: score
+    aggregation: !function utils.agg
+    higher_is_better: null
+
+include:
+  - _metadata_yaml
