@@ -1,0 +1,14 @@
+[groups.qa]
+heading = "Code quality"
+
+[groups.qa.tasks.lint]
+help = "Lint with ruff (pass paths to narrow it)"
+cmd = "ruff check"
+
+[groups.qa.tasks.format]
+help = "Check formatting with ruff and show the diff (pass paths to narrow it)"
+cmd = "ruff format --check --diff"
+
+[groups.qa.tasks.quality]
+help = "Run all pre-commit hooks on all files"
+cmd = "pre-commit run --all-files --show-diff-on-failure"

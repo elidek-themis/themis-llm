@@ -38,6 +38,8 @@ uv run themis models=gemma-3-27b variant=base tasks=crows_pairs_base_nt_5_shot i
 Any field of lm-eval's `EvaluatorConfig` can be overridden under `cli`, e.g.
 `cli.limit=10`. Add `hydra=debug` for verbose logs without an output directory.
 
+`uv run poe` lists shortcuts for these and for linting.
+
 ## Results
 
 Each run is written to `data/experiments/<model>/<tasks>/`:

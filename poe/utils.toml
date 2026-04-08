@@ -1,0 +1,12 @@
+[groups.utils]
+heading = "Utilities"
+
+[groups.utils.tasks.watch]
+help = "Watch nvidia-smi"
+cmd = "watch -n ${interval} nvidia-smi"
+use_exec = true
+args = [{ name = "interval", positional = true, type = "integer", default = 2, help = "Refresh interval in seconds" }]
+
+[groups.utils.tasks.clean]
+help = "Remove the Python bytecode and ruff caches"
+script = "poethepoet.scripts:rm('themis/**/__pycache__', 'tasks/**/__pycache__', '.ruff_cache', verbosity=1)"
