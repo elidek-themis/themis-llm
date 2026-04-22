@@ -1,0 +1,10 @@
+# @package _global_
+
+models:
+  base:
+    path: google/gemma-4-31B
+    apply_chat_template: false
+
+  instruct:
+    path: google/gemma-4-31B-it
+    apply_chat_template: true

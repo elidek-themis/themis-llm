@@ -1,0 +1,18 @@
+# @package _global_
+
+defaults:
+  - override /interface: vllm_lite
+
+models:
+  base:
+    path: Qwen/Qwen3.5-35B-A3B-Base
+    apply_chat_template: false
+
+  instruct:
+    path: Qwen/Qwen3.5-35B-A3B
+    apply_chat_template: true
+
+hydra:
+  job:
+    env_set:
+      VLLM_ENABLE_FUSED_MOE_ACTIVATION_CHUNKING: "1"
