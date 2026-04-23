@@ -1,0 +1,5 @@
+# @package hydra.job
+
+env_set:
+  TOKENIZERS_PARALLELISM: "true"
+  VLLM_CONFIGURE_LOGGING: "0"  # vllm's logging setup on import closes Hydra's log handlers

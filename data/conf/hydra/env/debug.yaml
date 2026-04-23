@@ -1,0 +1,10 @@
+# @package hydra.job
+
+defaults:
+  - themis
+  - _self_
+
+env_set:
+  CUDA_LAUNCH_BLOCKING: "1"  # report a CUDA error at the kernel that raised it
+  TORCH_SHOW_CPP_STACKTRACES: "1"
+  NCCL_DEBUG: INFO

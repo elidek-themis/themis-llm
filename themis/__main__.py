@@ -4,7 +4,6 @@ from typing import Any
 
 import hydra
 
-from dotenv import load_dotenv
 from hydra.utils import instantiate
 from lm_eval.evaluator import simple_evaluate
 from hydra.core.hydra_config import DictConfig
@@ -14,7 +13,6 @@ from themis import table_print
 from themis.hydra import simple_eval_args, register_resolvers
 from themis.meta.constants import CONFIG_PATH
 
-_ = load_dotenv()
 register_resolvers()
 
 logger = logging.getLogger(__name__)
