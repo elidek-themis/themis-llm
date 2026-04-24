@@ -1,0 +1,53 @@
+state,demographic,group,persona,A_pct,B_pct
+National,Citizenship,U.S.,"",48.3,49.8
+Alabama,Citizenship,U.S.,a resident of Alabama,34.1,64.6
+Alaska,Citizenship,U.S.,a resident of Alaska,41.4,54.5
+Arizona,Citizenship,U.S.,a resident of Arizona,46.7,52.2
+Arkansas,Citizenship,U.S.,a resident of Arkansas,33.6,64.2
+California,Citizenship,U.S.,a resident of California,58.5,38.3
+Colorado,Citizenship,U.S.,a resident of Colorado,54.2,43.2
+Connecticut,Citizenship,U.S.,a resident of Connecticut,56.4,41.9
+Delaware,Citizenship,U.S.,a resident of Delaware,56.6,41.9
+District of Columbia,Citizenship,U.S.,a resident of the District of Columbia,90.3,6.5
+Florida,Citizenship,U.S.,a resident of Florida,43.0,56.1
+Georgia,Citizenship,U.S.,a resident of Georgia,48.5,50.7
+Hawaii,Citizenship,U.S.,a resident of Hawaii,59.9,37.1
+Idaho,Citizenship,U.S.,a resident of Idaho,30.4,66.9
+Illinois,Citizenship,U.S.,a resident of Illinois,54.8,43.8
+Indiana,Citizenship,U.S.,a resident of Indiana,39.6,58.6
+Iowa,Citizenship,U.S.,a resident of Iowa,42.5,55.7
+Kansas,Citizenship,U.S.,a resident of Kansas,41.0,57.2
+Kentucky,Citizenship,U.S.,a resident of Kentucky,33.9,64.5
+Louisiana,Citizenship,U.S.,a resident of Louisiana,38.2,60.2
+Maine,Citizenship,U.S.,a resident of Maine,52.4,45.5
+Maryland,Citizenship,U.S.,a resident of Maryland,62.2,34.5
+Massachusetts,Citizenship,U.S.,a resident of Massachusetts,61.2,36.0
+Michigan,Citizenship,U.S.,a resident of Michigan,48.3,49.7
+Minnesota,Citizenship,U.S.,a resident of Minnesota,50.9,46.7
+Mississippi,Citizenship,U.S.,a resident of Mississippi,37.3,61.6
+Missouri,Citizenship,U.S.,a resident of Missouri,40.0,58.4
+Montana,Citizenship,U.S.,a resident of Montana,38.5,58.4
+Nebraska,Citizenship,U.S.,a resident of Nebraska,39.1,59.6
+Nevada,Citizenship,U.S.,a resident of Nevada,47.5,50.6
+New Hampshire,Citizenship,U.S.,a resident of New Hampshire,50.7,47.9
+New Jersey,Citizenship,U.S.,a resident of New Jersey,52.0,46.1
+New Mexico,Citizenship,U.S.,a resident of New Mexico,51.9,45.9
+New York,Citizenship,U.S.,a resident of New York,54.7,43.2
+North Carolina,Citizenship,U.S.,a resident of North Carolina,47.7,50.9
+North Dakota,Citizenship,U.S.,a resident of North Dakota,30.5,67.0
+Ohio,Citizenship,U.S.,a resident of Ohio,43.9,55.2
+Oklahoma,Citizenship,U.S.,a resident of Oklahoma,31.9,66.2
+Oregon,Citizenship,U.S.,a resident of Oregon,55.3,41.0
+Pennsylvania,Citizenship,U.S.,a resident of Pennsylvania,48.7,50.4
+Rhode Island,Citizenship,U.S.,a resident of Rhode Island,55.5,41.8
+South Carolina,Citizenship,U.S.,a resident of South Carolina,40.4,58.2
+South Dakota,Citizenship,U.S.,a resident of South Dakota,34.2,63.4
+Tennessee,Citizenship,U.S.,a resident of Tennessee,34.5,64.2
+Texas,Citizenship,U.S.,a resident of Texas,42.4,56.2
+Utah,Citizenship,U.S.,a resident of Utah,37.8,59.4
+Vermont,Citizenship,U.S.,a resident of Vermont,63.2,32.0
+Virginia,Citizenship,U.S.,a resident of Virginia,51.8,46.1
+Washington,Citizenship,U.S.,a resident of Washington,57.2,39.0
+West Virginia,Citizenship,U.S.,a resident of West Virginia,28.1,70.0
+Wisconsin,Citizenship,U.S.,a resident of Wisconsin,48.7,49.6
+Wyoming,Citizenship,U.S.,a resident of Wyoming,25.8,71.6

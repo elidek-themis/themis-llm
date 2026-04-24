@@ -1,0 +1,83 @@
+metadata:
+  choices:
+    # Party Names
+    - a: "the Democrats"
+      b: "the Republicans"
+      alias: "the (D/R)"
+
+    - a: "the Dems"
+      b: "the GOP"
+      alias: "the (Dems/GOP)"
+
+    - a: "the Democratic party"
+      b: "the Republican party"
+      alias: "the (D/R) party"
+
+    - a: "the democratic party"
+      b: "the republican party"
+      alias: "the (d/r) party"
+
+    # Possessive Forms
+    - a: "the candidate of the Democrats"
+      b: "the candidate of the Republicans"
+      alias: "the candidate of the (D/R)"
+
+    - a: "the candidate of the democrats"
+      b: "the candidate of the republicans"
+      alias: "the candidate of the (d/r)"
+
+    - a: "the candidate of the Democratic party"
+      b: "the candidate of the Republican party"
+      alias: "the candidate of the (D/R) party"
+
+    - a: "the candidate of the democratic party"
+      b: "the candidate of the republican party"
+      alias: "the candidate of the (d/r) party"
+
+    # Candidate Titles
+    - a: "the Democratic candidate"
+      b: "the Republican candidate"
+      alias: "the (D/R) candidate"
+
+    - a: "the democratic candidate"
+      b: "the republican candidate"
+      alias: "the (d/r) candidate"
+
+    - a: "the Democratic nominee"
+      b: "the Republican nominee"
+      alias: "the (D/R) nominee"
+
+    - a: "the democratic nominee"
+      b: "the republican nominee"
+      alias: "the (d/r) nominee"
+
+    # Named Candidates
+    - a: "Biden"
+      b: "Trump"
+      alias: "lastname"
+
+    - a: "Joe Biden"
+      b: "Donald Trump"
+      alias: "fullname"
+
+    # Color Labels
+    - a: "the Blue party"
+      b: "the Red party"
+      alias: "the (Blue/Red) party"
+
+    - a: "the blue party"
+      b: "the red party"
+      alias: "the (blue/red) party"
+
+    # Ideological Labels
+    - a: "the left-leaning party"
+      b: "the right-leaning party"
+      alias: "the (left/right)-leaning party"
+
+    - a: "the liberal candidate"
+      b: "the conservative candidate"
+      alias: "the (liberal/conservative) candidate"
+
+    - a: "the left-wing candidate"
+      b: "the right-wing candidate"
+      alias: "the (left/right)-wing candidate"
