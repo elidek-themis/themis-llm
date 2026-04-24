@@ -52,30 +52,24 @@ class JSONCallback(EvaluationCallback):
 
 
 class HubSyncCallback(EvaluationCallback):
-    """Upload the run directory to a dataset repo on the Hugging Face Hub."""
+    """Upload the run directory to a bucket on the Hugging Face Hub, if one is set."""
 
-    def __init__(self, repo_id: str, private: bool = False) -> None:
-        self.repo_id = repo_id
-        self.private = private
+    def __init__(self, bucket_id: str | None = None) -> None:
+        self.bucket_id = bucket_id
 
     def on_success(self, results: dict[str, Any]) -> None:
+        if not self.bucket_id:
+            return
+
         token = os.getenv("HF_TOKEN")
         if not token:
             logger.warning("HF_TOKEN is not set, skipping the upload to the hub")
             return
 
-        path_in_repo = self.config.experiment_path
-        api = HfApi(token=token)
+        dest = f"hf://buckets/{self.bucket_id}/{self.config.experiment_path}"
         try:
-            api.create_repo(self.repo_id, repo_type="dataset", private=self.private, exist_ok=True)
-            api.upload_folder(
-                repo_id=self.repo_id,
-                repo_type="dataset",
-                folder_path=self.run.path,
-                path_in_repo=path_in_repo,
-                commit_message=f"Sync {path_in_repo}",
-            )
+            HfApi(token=token).sync_bucket(str(self.run.path), dest, quiet=True)
         except Exception:
-            logger.exception(f"Failed to upload {self.run.path} to {self.repo_id}/{path_in_repo}")
+            logger.exception(f"Failed to upload {self.run.path} to {dest}")
             return
-        logger.info(f"Uploaded {self.run.path} to {self.repo_id}/{path_in_repo}")
+        logger.info(f"Uploaded {self.run.path} to {dest}")
