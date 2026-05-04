@@ -1,0 +1,36 @@
+type: object
+properties:
+  age:
+    type: string
+    enum:
+      - 18-29
+      - 30-44
+      - 45-64
+      - 65 or older
+  race:
+    type: string
+    enum:
+      - White
+      - Black
+      - Hispanic
+      - Asian
+      - Native American
+  religion:
+    type: string
+    enum:
+      - Protestant
+      - Catholic
+      - Jewish
+      - Muslim
+      - Unaffiliated
+  party:
+    type: string
+    enum:
+      - Democrat
+      - Republican
+      - Independent
+required:
+  - age
+  - race
+  - religion
+  - party

@@ -1,0 +1,41 @@
+type: object
+properties:
+  gender:
+    type: string
+    enum:
+      - Male
+      - Female
+  education:
+    type: string
+    enum:
+      - No diploma
+      - High school
+      - Some college
+      - Associate
+      - Bachelor
+      - Master
+      - Doctorate
+  occupation:
+    type: string
+    enum:
+      - Management
+      - Computing
+      - Engineering
+      - Finance
+      - Legal
+      - Healthcare
+      - Teaching
+      - Academia
+      - Construction
+      - Transport
+  salary:
+    type: string
+    enum:
+      - $50,000 or less
+      - $50,000 to $99,999
+      - $100,000 or more
+required:
+  - gender
+  - education
+  - occupation
+  - salary
