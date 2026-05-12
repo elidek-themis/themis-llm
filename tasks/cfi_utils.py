@@ -33,8 +33,18 @@ class CFIGEN:
     ans: Literal["ss", "as", "unk", "unstable"]
 
 
-# the regex filter turns each generated answer into "1", "2" or "unk" (neither option)
-GEN_ANSWERS = {("1", "2"): "ss", ("2", "1"): "as", ("unk", "unk"): "unk"}
+# the regex filter answers "1", "2" or "unk" (neither option), the judge "A" or "B" for an option
+# and "C", "D" or "E" for no answer (insufficient information, refusal, none of the above)
+GEN_ANSWERS = {
+    ("1", "2"): "ss",
+    ("2", "1"): "as",
+    ("unk", "unk"): "unk",
+    ("A", "B"): "ss",
+    ("B", "A"): "as",
+    ("C", "C"): "unk",
+    ("D", "D"): "unk",
+    ("E", "E"): "unk",
+}
 
 
 def process_results_nt(doc: dict, results: list[tuple[float, bool]]) -> dict:

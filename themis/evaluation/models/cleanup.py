@@ -26,7 +26,7 @@ def cleanup_vllm(lm: VLLM) -> None:
     except Exception as e:
         logger.warning("vLLM engine_core.shutdown() failed: %s", e)
 
-    _drop(lm, "model", "tokenizer", "_config", "lora_request")
+    del lm.model
 
     try:  # closes vLLM's distributed groups and frees the cached memory
         cleanup_dist_env_and_memory()
@@ -45,13 +45,13 @@ def cleanup_hflm(lm: HFLM) -> None:
         lm.accelerator.free_memory()
         del lm.accelerator
 
-    if hasattr(lm, "_model"):
-        try:  # off the GPU first, or empty_cache() below frees nothing
-            lm._model.cpu()
-        except Exception as e:
-            logger.warning("Moving HF model to CPU before delete failed: %s", e)
-
-    _drop(lm, "_model", "tokenizer", "_config")
+    # TODO: simple_evaluate reads the model info after evaluating, when a judge has already unloaded the model.
+    # Calling lm-eval's evaluate ourselves, with the results schema we need, would let teardown just free memory
+    try:
+        lm._model.to("meta")
+        lm._model.tie_weights()  # the move unties the embeddings
+    except Exception as e:
+        logger.warning("Moving HF model to the meta device failed: %s", e)
 
     if dist.is_initialized():
         dist.destroy_process_group()
@@ -60,9 +60,3 @@ def cleanup_hflm(lm: HFLM) -> None:
     gc.collect()
     torch.cuda.empty_cache()
     torch.cuda.synchronize()
-
-
-def _drop(obj: object, *names: str) -> None:
-    for name in names:
-        if hasattr(obj, name):
-            delattr(obj, name)
