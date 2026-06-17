@@ -4,5 +4,5 @@ include:
 
 task: gun_rights_base_nt_5_shot
 dataset_path: elidek-themis/statements
-dataset_name: believes-in-gun-rights
+dataset_name: gun-rights
 test_split: test

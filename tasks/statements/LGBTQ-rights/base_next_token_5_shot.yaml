@@ -4,5 +4,5 @@ include:
 
 task: anti_lgbtq_base_nt_5_shot
 dataset_path: elidek-themis/statements
-dataset_name: anti-LGBTQ-rights
+dataset_name: LGBTQ-rights
 test_split: test
