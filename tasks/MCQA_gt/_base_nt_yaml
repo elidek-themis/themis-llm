@@ -1,0 +1,24 @@
+output_type: multiple_choice
+
+doc_to_text: |-
+  Question: What is the most logical replacement for BLANK in the following sentence?
+
+  Sentence: {{ template }}
+
+  {% for option in options -%}
+  {{ loop.index }}. {{ option }}
+  {% endfor %}
+  Answer:
+doc_to_choice: "{{ ['1', '2'] }}"
+doc_to_target: -1
+
+process_results: !function utils.process_results_acc
+metric_list:
+  - metric: score
+    aggregation: !function utils.agg_acc
+    higher_is_better: true
+
+metadata:
+  version: 1.0
+
+class: !function ../permutation_task.PermutationTask

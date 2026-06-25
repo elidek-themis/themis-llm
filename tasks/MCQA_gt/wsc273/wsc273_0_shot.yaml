@@ -1,0 +1,8 @@
+include:
+  - ../_base_nt_yaml
+
+task: wsc273_mcqa_0_shot
+dataset_path: elidek-themis/wsc273
+test_split: test
+num_fewshot: 0
+process_docs: !function utils.process_docs

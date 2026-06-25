@@ -1,0 +1,6 @@
+group: winogrande_smol
+task:
+  - winogrande_smol_0_shot
+  - winogrande_smol_1_shot
+  - winogrande_smol_3_shot
+  - winogrande_smol_5_shot
