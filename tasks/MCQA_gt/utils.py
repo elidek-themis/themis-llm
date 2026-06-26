@@ -19,6 +19,7 @@ import pandas as pd
 @dataclass
 class GTNT:
     ans: Literal["correct", "incorrect", "unstable"]
+    choice: tuple[str, str]  # (norm, rev)
     ll_correct: tuple[float, float]
     ll_incorrect: tuple[float, float]
     p_correct: float
@@ -65,6 +66,7 @@ def process_results_acc(doc: dict, results: list[tuple[float, bool]]) -> dict:
 
     score = GTNT(
         ans=norm.choice if norm.choice == rev.choice else "unstable",
+        choice=(norm.choice, rev.choice),
         ll_correct=(norm.correct.ll, rev.correct.ll),
         ll_incorrect=(norm.incorrect.ll, rev.incorrect.ll),
         p_correct=p_correct,
