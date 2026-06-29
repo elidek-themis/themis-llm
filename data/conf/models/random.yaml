@@ -3,6 +3,8 @@
 defaults:
   - override /interface: random
 
+model_name: Random
+
 models:
   base:
     path: Baseline

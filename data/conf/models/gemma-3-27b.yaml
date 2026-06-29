@@ -1,5 +1,7 @@
 # @package _global_
 
+model_name: Gemma-3-27B
+
 models:
   base:
     path: google/gemma-3-27b-pt

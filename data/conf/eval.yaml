@@ -9,6 +9,7 @@ variant: ???
 tasks: ???
 
 model: ${models.${variant}.path}
+model_name: ???
 apply_chat_template: ${models.${variant}.apply_chat_template}
 
 experiment_path: ${sanitize_model:${model}}/${sanitize_tasks:${tasks}}

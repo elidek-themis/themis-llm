@@ -1,5 +1,7 @@
 # @package _global_
 
+model_name: EuroLLM-22B
+
 models:
   base:
     path: utter-project/EuroLLM-22B-2512

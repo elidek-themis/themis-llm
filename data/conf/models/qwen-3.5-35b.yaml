@@ -3,6 +3,8 @@
 defaults:
   - override /interface: vllm_lite
 
+model_name: Qwen3.5-35B
+
 models:
   base:
     path: Qwen/Qwen3.5-35B-A3B-Base
