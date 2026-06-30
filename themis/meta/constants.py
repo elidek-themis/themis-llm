@@ -6,3 +6,4 @@ EVAL_CACHE_PATH = ROOT_PATH.joinpath(".eval_cache")
 # Data
 DATA_PATH = ROOT_PATH.joinpath("data")
 CONFIG_PATH = DATA_PATH.joinpath("conf")
+TASKS_PATH = ROOT_PATH.joinpath("tasks")

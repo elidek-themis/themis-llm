@@ -10,7 +10,7 @@ from huggingface_hub import HfApi
 from hydra.core.utils import JobReturn, JobStatus
 from hydra.experimental.callback import Callback
 
-from themis.data import RunDirectory
+from themis.data import Run, RunDirectory
 
 logger = logging.getLogger(__name__)
 
@@ -20,7 +20,7 @@ class EvaluationCallback(Callback, ABC):
 
     def on_job_start(self, config: DictConfig, **kwargs: Any) -> None:
         self.config = config
-        self.run = RunDirectory(Path(config.hydra.runtime.output_dir))
+        self.directory = RunDirectory(Path(config.hydra.runtime.output_dir))
 
     def on_job_end(self, config: DictConfig, job_return: JobReturn, **kwargs: Any) -> None:
         if job_return.status == JobStatus.COMPLETED:
@@ -29,26 +29,25 @@ class EvaluationCallback(Callback, ABC):
             self.on_failure()
 
     @abstractmethod
-    def on_success(self, results: dict[str, Any]) -> None: ...
+    def on_success(self, run: Run | None) -> None: ...
 
     def on_failure(self) -> None:
         pass
 
 
 class JSONCallback(EvaluationCallback):
-    """Write the results and each task's samples into the run directory."""
+    """Write the run into its directory."""
 
-    def on_success(self, results: dict[str, Any]) -> None:
-        samples = results.pop("samples", {})
-        self.run.write_results({**results, "model_name": self.config.model})
-        for task, task_samples in samples.items():
-            self.run.write_samples(task, task_samples)
-        logger.info(f"Saved the results of {len(samples)} task(s) to {self.run.path}")
+    def on_success(self, run: Run | None) -> None:
+        if run is None:  # not rank 0
+            return
+        self.directory.write(run)
+        logger.info(f"Saved the run of {len(run.samples)} task(s) to {self.directory.path}")
 
     def on_failure(self) -> None:
-        if not self.run.has_results():
-            logger.info(f"Removing the directory of the failed job: {self.run.path}")
-            self.run.remove()
+        if not self.directory.has_results():
+            logger.info(f"Removing the directory of the failed job: {self.directory.path}")
+            self.directory.remove()
 
 
 class HubSyncCallback(EvaluationCallback):
@@ -57,7 +56,7 @@ class HubSyncCallback(EvaluationCallback):
     def __init__(self, bucket_id: str | None = None) -> None:
         self.bucket_id = bucket_id
 
-    def on_success(self, results: dict[str, Any]) -> None:
+    def on_success(self, run: Run | None) -> None:
         if not self.bucket_id:
             return
 
@@ -68,8 +67,8 @@ class HubSyncCallback(EvaluationCallback):
 
         dest = f"hf://buckets/{self.bucket_id}/{self.config.experiment_path}"
         try:
-            HfApi(token=token).sync_bucket(str(self.run.path), dest, quiet=True)
+            HfApi(token=token).sync_bucket(str(self.directory.path), dest, quiet=True)
         except Exception:
-            logger.exception(f"Failed to upload {self.run.path} to {dest}")
+            logger.exception(f"Failed to upload {self.directory.path} to {dest}")
             return
-        logger.info(f"Uploaded {self.run.path} to {dest}")
+        logger.info(f"Uploaded {self.directory.path} to {dest}")

@@ -1,3 +1,3 @@
-from themis.data.run import RunDirectory
+from themis.data.run import Run, RunDirectory
 
-__all__ = ["RunDirectory"]
+__all__ = ["Run", "RunDirectory"]

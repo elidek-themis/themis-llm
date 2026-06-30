@@ -33,7 +33,7 @@ viz = [
 ]
 
 [project.scripts]
-themis = "themis.__main__:experiment_entry"
+themis = "themis.__main__:main"
 
 [build-system]
 requires = ["hatchling"]
