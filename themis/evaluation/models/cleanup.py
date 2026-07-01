@@ -45,13 +45,7 @@ def cleanup_hflm(lm: HFLM) -> None:
         lm.accelerator.free_memory()
         del lm.accelerator
 
-    # TODO: simple_evaluate reads the model info after evaluating, when a judge has already unloaded the model.
-    # Calling lm-eval's evaluate ourselves, with the results schema we need, would let teardown just free memory
-    try:
-        lm._model.to("meta")
-        lm._model.tie_weights()  # the move unties the embeddings
-    except Exception as e:
-        logger.warning("Moving HF model to the meta device failed: %s", e)
+    del lm._model
 
     if dist.is_initialized():
         dist.destroy_process_group()
