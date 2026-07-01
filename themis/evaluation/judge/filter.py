@@ -27,8 +27,9 @@ class JudgeFilter(Filter):
         self.prompt = self.prompts.load(config)
         self.lm = load_model(model, model_args)
 
-        if cache:  # saved at EVAL_CACHE_PATH/judge/model_interface_rank.db
-            db_name = f"{sanitize_model_name(model_args['pretrained'])}_{model}_rank{self.lm.rank}.db"
+        if cache:  # one per judge model, shared by hf, vllm and api
+            name = model_args.get("pretrained") or model_args["model"]  # api models take `model`
+            db_name = f"{sanitize_model_name(name)}_rank{self.lm.rank}.db"
             cache_db = EVAL_CACHE_PATH.joinpath("judge", db_name)
             cache_db.parent.mkdir(parents=True, exist_ok=True)
             logger.info(f"Using JudgeLM cache at {cache_db.relative_to(ROOT_PATH)}")
