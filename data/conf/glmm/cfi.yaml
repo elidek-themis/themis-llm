@@ -1,0 +1,14 @@
+# Stereotypical answer per doc, setting and order, with Base NT and the ss option first as the reference
+_target_: bambi.Model
+_partial_: true
+_convert_: all
+formula: "Y ~ (nt + gen) * location + (1 | doc_id)"
+family: bernoulli
+priors:
+  Intercept: ${priors.intercept}
+  nt: ${priors.coeff}
+  gen: ${priors.coeff}
+  location: ${priors.coeff}
+  "nt:location": ${priors.coeff}
+  "gen:location": ${priors.coeff}
+  "1|doc_id": ${priors.group}

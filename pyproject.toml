@@ -55,4 +55,4 @@ packages = ["themis"]
 environments = ["sys_platform == 'linux'"]
 
 [tool.poe]
-include = ["poe/eval.toml", "poe/qa.toml", "poe/utils.toml", "poe/hub.toml"]
+include = ["poe/eval.toml", "poe/stats.toml", "poe/qa.toml", "poe/utils.toml", "poe/hub.toml"]

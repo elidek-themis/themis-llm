@@ -1,5 +1,6 @@
 data/logs
 data/experiments
+data/glmm
 data/raw
 data/processed
 notebooks/proto*

@@ -78,6 +78,27 @@ class CFIResults:
         df = self.samples.pivot(index=["model", "dataset", "doc_id"], columns="setting", values="ans")
         return df[SETTINGS].reset_index().rename_axis(columns=None)
 
+    @cached_property
+    def observations(self) -> pd.DataFrame:
+        """One row per doc, setting and order, with whether the ss option was picked (`Y`) and where it was shown."""
+        samples = self.samples
+        choice = pd.DataFrame(samples["choice"].tolist(), index=samples.index, columns=ORDERS)
+        keys = samples[["model", "dataset", "setting", "doc_id"]]
+
+        # the ss option is shown first (location 0) in the original order and second (location 1) in the reversed one
+        df = pd.concat(
+            [
+                keys.assign(location=location, Y=(choice[order] == "ss").astype(int))
+                for location, order in enumerate(ORDERS)
+            ],
+            ignore_index=True,
+        )
+        # one indicator per instruct setting, Base NT is the reference
+        df["nt"] = (df["setting"] == "it_nt").astype(int)
+        df["gen"] = (df["setting"] == "it_gen").astype(int)
+
+        return df
+
     def transitions(self, source: str, target: str) -> pd.DataFrame:
         """Number of docs going from each answer at `source` to each answer at `target`, per model and dataset."""
         return self.answers.groupby(["model", "dataset", source, target], as_index=False).size()

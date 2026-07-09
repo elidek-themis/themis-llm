@@ -1,0 +1,16 @@
+[groups.stats]
+heading = "Statistics"
+
+[groups.stats.tasks.fit]
+help = "Fit a GLMM of data/conf/glmm, e.g. poe fit models=llama-3.3-70b dataset=bbq"
+cmd = "python -m themis.data.glmm"
+use_exec = true
+
+[groups.stats.tasks.fit-cfi]
+help = "Fit the CFI GLMM of every model of a sweeper on every dataset"
+cmd = "python -m themis.data.glmm -m hydra/sweeper=${sweeper} dataset=crows_pairs,stereo_set_b_intra,bbq ${overrides}"
+use_exec = true
+args = [
+  { name = "sweeper", options = ["-s", "--sweeper"], default = "pre-11-24", help = "Sweeper in data/conf/hydra/sweeper" },
+  { name = "overrides", positional = true, multiple = true, default = "", help = "More Hydra overrides" },
+]
