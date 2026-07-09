@@ -30,6 +30,7 @@ dev = [
 ]
 stats = [
     "bambi>=0.18.0,<0.19",
+    "h5netcdf[h5py]>=1.8.1,<2",
 ]
 notebook = [
     "matplotlib>=3.11.0,<4",
