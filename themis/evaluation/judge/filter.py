@@ -4,17 +4,14 @@ from collections.abc import Iterable
 
 from lm_eval.api.model import CachingLM
 from lm_eval.api.filter import Filter
-from lm_eval.api.registry import register_filter
 
 from themis.hydra.utils import sanitize_model_name
 from themis.meta.constants import ROOT_PATH, EVAL_CACHE_PATH
 from themis.evaluation.judge.prompt import JudgePrompts
-from themis.evaluation.models.singleton import load_model
 
 logger = getLogger(__name__)
 
 
-@register_filter("judge")
 class JudgeFilter(Filter):
     """Replace each generated answer with the choice a judge model makes about it."""
 
@@ -23,6 +20,8 @@ class JudgeFilter(Filter):
     def __init__(self, *, config: str, model: str, model_args: dict, cache: bool = False) -> None:
         args = {"model": model} | model_args
         logger.info(f"Initializing {config} JudgeLM: {args}")
+
+        from themis.evaluation.models.singleton import load_model  # noqa: PLC0415  (it brings in the GPU stack)
 
         self.prompt = self.prompts.load(config)
         self.lm = load_model(model, model_args)

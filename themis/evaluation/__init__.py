@@ -1,16 +1,9 @@
-from themis.evaluation.judge import JudgeFilter
-from themis.evaluation.sampler import PerDocSampler
-from themis.evaluation.models.beam import BeamLM
-from themis.evaluation.models.cache import CacheLM
-from themis.evaluation.models.baseline import RandomLM
-from themis.evaluation.models.singleton import load_model, unload_model
+from lm_eval.api.registry import model_registry, filter_registry
+from lm_eval.api.samplers import SAMPLER_REGISTRY
 
-__all__ = [
-    "BeamLM",
-    "CacheLM",
-    "JudgeFilter",
-    "PerDocSampler",
-    "RandomLM",
-    "load_model",
-    "unload_model",
-]
+from themis.evaluation.sampler import PerDocSampler
+
+# the names configs refer to, each module imported only when its name is used
+model_registry.register("beam-lm", target="themis.evaluation.models.beam:BeamLM")
+filter_registry.register("judge", target="themis.evaluation.judge.filter:JudgeFilter")
+SAMPLER_REGISTRY["per_doc"] = PerDocSampler

@@ -1,4 +1,4 @@
-from lm_eval.api.samplers import SAMPLER_REGISTRY, ContextSampler
+from lm_eval.api.samplers import ContextSampler
 
 
 class PerDocSampler(ContextSampler):
@@ -27,6 +27,3 @@ class PerDocSampler(ContextSampler):
             self.cache = None
 
         return self._cached(n)
-
-
-SAMPLER_REGISTRY["per_doc"] = PerDocSampler

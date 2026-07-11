@@ -1,4 +1,4 @@
-_target_: themis.evaluation.load_model
+_target_: themis.evaluation.models.singleton.load_model
 _convert_: all
 
 model: ???

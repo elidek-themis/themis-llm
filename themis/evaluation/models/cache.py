@@ -1,12 +1,10 @@
 import logging
 
-from lm_eval.api.registry import register_model
 from lm_eval.models.huggingface import HFLM
 
 logger = logging.getLogger(__name__)
 
 
-@register_model("cache")
 class CacheLM(HFLM):
     """Answer only from lm-eval's response cache, without loading the model."""
 

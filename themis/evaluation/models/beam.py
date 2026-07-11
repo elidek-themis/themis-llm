@@ -2,14 +2,12 @@ import logging
 
 from vllm.inputs import TokensPrompt
 from lm_eval.api.instance import Instance
-from lm_eval.api.registry import register_model
 from vllm.sampling_params import BeamSearchParams
 from lm_eval.models.vllm_causallms import VLLM
 
 logger = logging.getLogger(__name__)
 
 
-@register_model("beam-lm", "beam_lm")
 class BeamLM(VLLM):
     def __init__(self, k: int = 100, **kwargs):
         # beam search explores k beams in parallel, request 2k logprobs per step

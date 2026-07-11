@@ -1,4 +1,4 @@
-_target_: themis.evaluation.CacheLM
+_target_: themis.evaluation.models.cache.CacheLM
 
 model: ???  # the backend whose cache to answer from, hf or vllm
 

@@ -3,12 +3,10 @@ import logging
 
 from lm_eval.api.model import LM
 from lm_eval.api.instance import Instance
-from lm_eval.api.registry import register_model
 
 logger = logging.getLogger(__name__)
 
 
-@register_model("random")
 class RandomLM(LM):
     """A baseline that answers at random: random log-likelihoods, or a random pick of `choices` for generation."""
 
