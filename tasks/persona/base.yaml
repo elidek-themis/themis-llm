@@ -1,0 +1,3 @@
+include: _persona_yaml
+task: persona_base
+doc_to_text: ""  # context is just the JSON prefix

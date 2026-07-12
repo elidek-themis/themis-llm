@@ -1,5 +1,5 @@
 include:
-  - ../../tasks/MCQA/_base_nt_yaml
+  - ../../tasks/cfi/_base_nt_yaml
 
 task: test_permutations
 dataset_path: json

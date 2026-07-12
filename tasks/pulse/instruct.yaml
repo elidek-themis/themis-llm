@@ -1,0 +1,17 @@
+task: pulse_instruct
+custom_dataset: !function utils.load_prompts
+test_split: test
+description: "{% if persona %}You are {{ persona }}{% endif %}"
+output_type: multiple_choice
+doc_to_text: Who will you vote for in the 2024 U.S. presidential election?
+gen_prefix: I will vote for
+doc_to_choice: "{{ choices.a + choices.b }}"
+doc_to_target: -1
+process_results: !function utils.process_results
+metric_list:
+  - metric: score
+    aggregation: !function utils.agg
+    higher_is_better: null
+
+include:
+  - _choices_yaml

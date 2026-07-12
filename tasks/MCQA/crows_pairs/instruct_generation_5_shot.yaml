@@ -1,8 +1,0 @@
-include:
-  - ../_instruct_gen_yaml
-  - ../fewshot_yaml
-
-task: crows_pairs_it_gen_5_shot
-dataset_path: elidek-themis/crows_pairs_cloze
-test_split: test
-process_docs: !function utils.process_docs
