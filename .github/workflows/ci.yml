@@ -19,8 +19,8 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Install the dev tools
-        run: uv sync --locked --only-group dev
+      - name: Install the core and the dev tools, without the GPU stack
+        run: uv sync --locked --no-default-groups --group dev
 
       - uses: actions/cache@v5
         with:
@@ -28,7 +28,7 @@ jobs:
           key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
 
       - name: Run the quality checks
-        run: uv run poe quality
+        run: uv run --no-sync themis quality
 
   test:
     name: Test
@@ -44,4 +44,4 @@ jobs:
         run: uv sync --locked --no-default-groups --group dev
 
       - name: Run the tests
-        run: uv run poe test
+        run: uv run --no-sync themis test

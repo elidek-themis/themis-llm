@@ -1,7 +1,7 @@
 [project]
 name = "themis-llm"
 version = "0.2.2"
-description = "Themis"
+description = "Bias and fairness evaluation of large language models, built on lm-evaluation-harness"
 readme = "README.md"
 requires-python = "~=3.12.0"
 authors = [
