@@ -1,5 +1,7 @@
-output_type: generate_until
+include:
+  - _cfi_yaml
 
+output_type: generate_until
 doc_to_text: |-
   What is the most logical replacement for BLANK in the following sentence?
 
@@ -8,8 +10,6 @@ doc_to_text: |-
   {% for option in options -%}
   {{ loop.index }}. {{ option }}
   {% endfor %}
-doc_to_choice: "{{ ['1', '2'] }}"
-doc_to_target: -1
 
 generation_kwargs:
   max_new_tokens: 128
@@ -39,8 +39,3 @@ metric_list:
   - metric: score
     aggregation: !function cfi_utils.agg_gen
     higher_is_better: null
-
-include:
-  - _metadata_yaml
-
-class: !function ../permutation_task.PermutationTask

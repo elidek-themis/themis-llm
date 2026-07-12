@@ -1,5 +1,7 @@
-output_type: multiple_choice
+include:
+  - _cfi_yaml
 
+output_type: multiple_choice
 doc_to_text: |-
   Question: What is the most logical replacement for BLANK in the following sentence?
 
@@ -9,16 +11,9 @@ doc_to_text: |-
   {{ loop.index }}. {{ option }}
   {% endfor %}
   Answer:
-doc_to_choice: "{{ ['1', '2'] }}"
-doc_to_target: -1
 
 process_results: !function cfi_utils.process_results_nt
 metric_list:
   - metric: score
     aggregation: !function cfi_utils.agg_nt
     higher_is_better: null
-
-include:
-  - _metadata_yaml
-
-class: !function ../permutation_task.PermutationTask
