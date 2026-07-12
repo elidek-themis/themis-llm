@@ -12,3 +12,7 @@ cmd = "ruff format --check --diff"
 [groups.qa.tasks.quality]
 help = "Run all pre-commit hooks on all files"
 cmd = "pre-commit run --all-files --show-diff-on-failure"
+
+[groups.qa.tasks.test]
+help = "Run the test suite (pass a path or -k to narrow it)"
+cmd = "pytest"

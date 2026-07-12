@@ -1,0 +1,15 @@
+include:
+  - ../../tasks/MCQA/_base_nt_yaml
+
+task: test_permutations
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: tests/tasks/docs.jsonl
+    fewshot: tests/tasks/fewshot.jsonl
+test_split: test
+fewshot_split: fewshot
+fewshot_config:
+  sampler: per_doc
+  doc_to_target: "{{ answer }}"
+num_fewshot: 3

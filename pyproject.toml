@@ -29,6 +29,7 @@ eval = [
 dev = [
     "poethepoet>=0.47.1",
     "pre-commit>=4.6.0,<5",
+    "pytest>=9.1.1,<10",
     "ruff>=0.15.20",
 ]
 stats = [
@@ -57,6 +58,9 @@ packages = ["themis"]
 [tool.uv]
 environments = ["sys_platform == 'linux'"]
 default-groups = ["dev", "eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.poe]
 include = ["poe/eval.toml", "poe/stats.toml", "poe/qa.toml", "poe/utils.toml", "poe/hub.toml"]
