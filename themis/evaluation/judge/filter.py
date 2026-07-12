@@ -1,5 +1,4 @@
 from logging import getLogger
-from collections import defaultdict
 from collections.abc import Iterable
 
 from lm_eval.api.model import CachingLM
@@ -44,8 +43,5 @@ class JudgeFilter(Filter):
         docs = [{"resp": resp, **doc} for (resp,), doc in zip(resps, docs)]  # one generation per doc
 
         requests = self.prompt.requests(docs, self.lm.apply_chat_template)
-        lls = defaultdict(list)
-        for request, (ll, _) in zip(requests, self.lm.loglikelihood(requests)):
-            lls[request.doc_id].append(ll)
-
-        return [self.prompt.answer(lls[i]) for i in range(len(docs))]
+        lls = [ll for ll, _ in self.lm.loglikelihood(requests)]
+        return self.prompt.answers(requests, lls)

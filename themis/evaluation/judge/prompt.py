@@ -1,4 +1,5 @@
 from pathlib import Path
+from collections import defaultdict
 from dataclasses import dataclass
 from collections.abc import Callable
 
@@ -34,8 +35,13 @@ class JudgePrompt:
 
         return requests
 
-    def answer(self, lls: list[float]) -> str:
-        return self.doc_to_choice[max(range(len(lls)), key=lls.__getitem__)]
+    def answers(self, requests: list[Instance], lls: list[float]) -> list[str]:
+        """The choice with the highest loglikelihood for every doc, in the order of the docs."""
+        by_doc = defaultdict(list)
+        for request, ll in zip(requests, lls):
+            by_doc[request.doc_id].append(ll)
+
+        return [self.doc_to_choice[max(range(len(doc_lls)), key=doc_lls.__getitem__)] for doc_lls in by_doc.values()]
 
 
 class JudgePrompts:
