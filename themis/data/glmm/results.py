@@ -63,7 +63,7 @@ class GLMMResults:
     def fits(self) -> dict[tuple[str, str], GLMMFit]:
         fits = [GLMMFit(file.parent) for file in sorted(self.path.glob("*/*/run.json"))]
         if not fits:
-            raise FileNotFoundError(f"No fits under {self.path}, run `poe fit-cfi` first")
+            raise FileNotFoundError(f"No fits under {self.path}, run `themis fit-cfi` first")
         return {(fit.meta["model_name"], fit.meta["dataset"]): fit for fit in fits}
 
     @cached_property

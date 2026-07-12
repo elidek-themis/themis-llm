@@ -2,13 +2,13 @@
 heading = "Evaluation"
 
 [groups.eval.tasks.eval]
-help = "Run an evaluation, e.g. poe eval models=gemma-3-27b variant=base tasks=crows_pairs_base_nt_5_shot"
-cmd = "themis"
+help = "Run an evaluation, e.g. themis eval models=gemma-3-27b variant=base tasks=crows_pairs_base_nt_5_shot"
+cmd = "python -m themis.evaluation"
 use_exec = true
 
 [groups.eval.tasks.sweep]
 help = "Run a task on every model of a sweeper"
-cmd = "themis -m hydra/sweeper=${sweeper} variant=${variant} tasks=${tasks} ${overrides}"
+cmd = "python -m themis.evaluation -m hydra/sweeper=${sweeper} variant=${variant} tasks=${tasks} ${overrides}"
 use_exec = true
 args = [
   { name = "sweeper", positional = true, required = true, help = "Sweeper in data/conf/hydra/sweeper" },
@@ -19,7 +19,7 @@ args = [
 
 [groups.eval.tasks.random]
 help = "Run a task with the random baseline"
-cmd = "themis models=random cache=null tasks=${task} ${choices:+\"+choices='${choices}'\"} ${overrides}"
+cmd = "python -m themis.evaluation models=random cache=null tasks=${task} ${choices:+\"+choices='${choices}'\"} ${overrides}"
 use_exec = true
 args = [
   { name = "task", positional = true, required = true, help = "Task name" },

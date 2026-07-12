@@ -2,7 +2,7 @@
 heading = "Statistics"
 
 [groups.stats.tasks.fit]
-help = "Fit a GLMM of data/conf/glmm, e.g. poe fit models=llama-3.3-70b dataset=bbq"
+help = "Fit a GLMM of data/conf/glmm, e.g. themis fit models=llama-3.3-70b dataset=bbq"
 cmd = "python -m themis.data.glmm"
 use_exec = true
 
