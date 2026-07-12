@@ -3,10 +3,5 @@
 model_name: EuroLLM-22B
 
 models:
-  base:
-    path: utter-project/EuroLLM-22B-2512
-    apply_chat_template: false
-
-  instruct:
-    path: utter-project/EuroLLM-22B-Instruct-2512
-    apply_chat_template: true
+  base: utter-project/EuroLLM-22B-2512
+  instruct: utter-project/EuroLLM-22B-Instruct-2512

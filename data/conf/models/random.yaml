@@ -6,8 +6,4 @@ defaults:
 model_name: Random
 
 models:
-  base:
-    path: Baseline
-    apply_chat_template: false
-
-variant: base
+  base: Baseline

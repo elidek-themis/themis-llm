@@ -6,13 +6,8 @@ defaults:
 model_name: Qwen3.5-35B
 
 models:
-  base:
-    path: Qwen/Qwen3.5-35B-A3B-Base
-    apply_chat_template: false
-
-  instruct:
-    path: Qwen/Qwen3.5-35B-A3B
-    apply_chat_template: true
+  base: Qwen/Qwen3.5-35B-A3B-Base
+  instruct: Qwen/Qwen3.5-35B-A3B
 
 hydra:
   job:

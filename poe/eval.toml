@@ -2,7 +2,7 @@
 heading = "Evaluation"
 
 [groups.eval.tasks.eval]
-help = "Run an evaluation, e.g. themis eval models=gemma-3-27b variant=base tasks=crows_pairs_base_nt_5_shot"
+help = "Run an evaluation, e.g. themis eval model=google/gemma-4-31B tasks=crows_pairs_base_nt_5_shot"
 cmd = "python -m themis.evaluation"
 use_exec = true
 

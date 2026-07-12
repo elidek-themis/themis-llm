@@ -1,0 +1,4 @@
+# @package _global_
+
+variant: instruct
+apply_chat_template: true

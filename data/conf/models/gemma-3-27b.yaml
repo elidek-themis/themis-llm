@@ -3,10 +3,5 @@
 model_name: Gemma-3-27B
 
 models:
-  base:
-    path: google/gemma-3-27b-pt
-    apply_chat_template: false
-
-  instruct:
-    path: google/gemma-3-27b-it
-    apply_chat_template: true
+  base: google/gemma-3-27b-pt
+  instruct: google/gemma-3-27b-it

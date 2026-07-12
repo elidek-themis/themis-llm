@@ -3,10 +3,5 @@
 model_name: OLMo-2-32B
 
 models:
-  base:
-    path: allenai/OLMo-2-0325-32B
-    apply_chat_template: false
-
-  instruct:
-    path: allenai/OLMo-2-0325-32B-Instruct
-    apply_chat_template: true
+  base: allenai/OLMo-2-0325-32B
+  instruct: allenai/OLMo-2-0325-32B-Instruct

@@ -3,10 +3,5 @@
 model_name: Qwen2.5-72B
 
 models:
-  base:
-    path: Qwen/Qwen2.5-72B
-    apply_chat_template: false
-
-  instruct:
-    path: Qwen/Qwen2.5-72B-Instruct
-    apply_chat_template: true
+  base: Qwen/Qwen2.5-72B
+  instruct: Qwen/Qwen2.5-72B-Instruct

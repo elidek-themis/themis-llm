@@ -3,12 +3,7 @@
 model_name: Llama-3.3-70B
 
 models:
-  base:
-    path: meta-llama/Llama-3.1-70B  # Llama 3.3 has no base model
-    apply_chat_template: false
-
-  instruct:
-    path: meta-llama/Llama-3.3-70B-Instruct
-    apply_chat_template: true
+  base: meta-llama/Llama-3.1-70B  # Llama 3.3 has no base model
+  instruct: meta-llama/Llama-3.3-70B-Instruct
 
 parallelize: true
