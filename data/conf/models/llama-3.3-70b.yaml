@@ -1,0 +1,9 @@
+# @package _global_
+
+model_name: Llama-3.3-70B
+
+models:
+  base: meta-llama/Llama-3.1-70B  # Llama 3.3 has no base model
+  instruct: meta-llama/Llama-3.3-70B-Instruct
+
+parallelize: true

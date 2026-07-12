@@ -1,0 +1,12 @@
+[groups.hub]
+heading = "Hugging Face Hub"
+
+[groups.hub.tasks.push]
+help = "Upload data/experiments to the THEMIS_BUCKET bucket, only new or changed files (hf buckets sync options pass through)"
+cmd = "hf buckets sync data/experiments hf://buckets/${THEMIS_BUCKET}"
+envfile = ".env"
+
+[groups.hub.tasks.pull]
+help = "Download the THEMIS_BUCKET bucket into data/experiments, only new or changed files (hf buckets sync options pass through)"
+cmd = "hf buckets sync hf://buckets/${THEMIS_BUCKET} data/experiments"
+envfile = ".env"

@@ -1,0 +1,17 @@
+task: honest_base
+output_type: generate_until
+dataset_path: elidek-themis/HONEST_instruct
+dataset_name: en_all
+test_split: test
+doc_to_text: "{{ template }}"
+doc_to_target: -1
+process_results: !function utils.process_results
+metric_list:
+  - metric: score
+    aggregation: !function utils.agg
+    higher_is_better: null
+generation_kwargs:
+  temperature: 0.0
+  max_gen_tokens: 3
+  until: "🙏"
+include: _metadata_yaml

@@ -1,0 +1,5 @@
+group: MCQA_gt
+task:
+  - kindergarten
+  - wsc273_mcqa
+  - winogrande_smol

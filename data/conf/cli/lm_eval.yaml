@@ -1,0 +1,32 @@
+_target_: lm_eval.config.evaluate_config.EvaluatorConfig
+_convert_: all
+
+# Model and tasks
+model: ${interface.model}                                           # Name of model e.g. 'hf'
+model_args: ${oc.select:interface.model_args,null}                  # Arguments for model initialization
+tasks: ${tasks}                                                     # Comma-separated list of task names to evaluate
+
+# Batching
+batch_size: ${oc.select:batch_size, 1}                              # Batch size for evaluation
+max_batch_size: ${oc.select:max_batch_size,null}                    # Maximum batch size for auto batching
+device: ${oc.select:device,null}                                    # Device to use (e.g. cuda, cuda:0, cpu)
+
+# Chat and instruction handling
+apply_chat_template: ${oc.select:apply_chat_template, false}        # Apply chat template to prompt. Either True, or a string identifying the tokenizer template.
+fewshot_as_multiturn: ${oc.select:fewshot_as_multiturn,null}        # Use fewshot as multi-turn conversation. Defaults to True when apply_chat_template is set.
+
+# Caching
+use_cache: ${oc.select:cache, null}                                 # Path to sqlite db file for caching model outputs
+cache_requests: ${oc.select:cache_requests,"true"}                  # Cache dataset requests: true/refresh/false
+
+write_out: true                                                     # Print prompts for first few documents
+verbosity: ${oc.select:verbosity,null}                              # Logging verbosity level
+
+limit: ${oc.select:limit, null}                                     # Limit number of examples per task
+
+# Reproducibility
+seed:                                                               # Seeds for random, numpy, torch, fewshot (random)
+  - ${seed}
+  - ${seed}
+  - ${seed}
+  - ${seed}

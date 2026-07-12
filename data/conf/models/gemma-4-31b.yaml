@@ -1,0 +1,7 @@
+# @package _global_
+
+model_name: Gemma-4-31B
+
+models:
+  base: google/gemma-4-31B
+  instruct: google/gemma-4-31B-it

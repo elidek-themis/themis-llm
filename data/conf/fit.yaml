@@ -1,0 +1,23 @@
+defaults:
+  - models: ???
+  - glmm: cfi
+  - priors: weakly_informative
+  - _self_
+  - override hydra/hydra_logging: custom
+  - override hydra/job_logging: custom
+
+dataset: ???  # crows_pairs, stereo_set_b_intra, bbq
+
+sampler:
+  chains: 4
+  draws: 1000
+  tune: 1000
+  random_seed: 2026
+
+hydra:
+  run:
+    dir: data/glmm/${hydra:runtime.choices.glmm}/${hydra:runtime.choices.priors}/${dataset}/${model_name}
+  sweep:
+    dir: data/glmm
+    subdir: ${hydra:runtime.choices.glmm}/${hydra:runtime.choices.priors}/${dataset}/${model_name}
+  output_subdir: null

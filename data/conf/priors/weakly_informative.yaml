@@ -1,0 +1,19 @@
+intercept:
+  _target_: bambi.Prior
+  name: Normal
+  mu: 0
+  sigma: 1
+coeff:
+  _target_: bambi.Prior
+  name: Normal
+  mu: 0
+  sigma: 1
+group:
+  _target_: bambi.Prior
+  name: Normal
+  mu: 0
+  sigma:
+    _target_: bambi.Prior
+    name: HalfStudentT
+    nu: 3
+    sigma: 1

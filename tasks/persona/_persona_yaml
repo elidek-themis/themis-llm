@@ -1,0 +1,18 @@
+custom_dataset: !function utils.build_tree
+test_split: test
+output_type: multiple_choice
+
+doc_to_choice: choices            # the per-doc list of enum continuations (incl. leading space)
+doc_to_target: -1
+gen_prefix: prefix                # per-doc JSON prefix -> open assistant turn / text prefix
+target_delimiter: ""              # the space lives in the choice, so no extra delimiter
+
+process_results: !function utils.process_results
+metric_list:
+  - metric: node
+    aggregation: !function utils.aggregate
+    higher_is_better: null
+
+metadata:
+  schema: profile
+  version: 1.0

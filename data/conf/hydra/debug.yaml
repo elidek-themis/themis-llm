@@ -1,0 +1,5 @@
+defaults:
+  - override job_logging: debug
+  - override output: disabled
+  - override env: debug
+output_subdir: null

@@ -1,0 +1,7 @@
+# @package _global_
+
+model_name: EuroLLM-22B
+
+models:
+  base: utter-project/EuroLLM-22B-2512
+  instruct: utter-project/EuroLLM-22B-Instruct-2512

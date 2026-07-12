@@ -1,0 +1,17 @@
+defaults:
+  - singleton
+
+model: beam-lm
+model_args:
+  pretrained: ${model}
+  performance_mode: throughput
+  language_model_only: true
+  dtype: bfloat16
+  gpu_memory_utilization: ${oc.select:gpu_memory_utilization, 0.95}
+  tensor_parallel_size: ${oc.select:tensor_parallel_size, 1}
+  max_model_len: 1024
+  max_num_seqs: ${oc.select:max_num_seqs, 1536}
+  max_num_batched_tokens: ${oc.select:max_num_batched_tokens, 49152}
+  enable_prefix_caching: true
+  enforce_eager: ${oc.select:enforce_eager, false}
+  seed: ${seed}

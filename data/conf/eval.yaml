@@ -1,0 +1,17 @@
+defaults:
+  - _self_
+  - hydra: settings
+  - interface: hf
+  - models: null
+  - variant: base
+  - cli: lm_eval
+
+tasks: ???
+
+model: ${models.${variant}}
+model_name: ${model}
+
+experiment_path: ${sanitize_model:${model}}/${sanitize_tasks:${tasks}}
+cache: .eval_cache/${sanitize_model:${model}}_${interface.model}
+
+seed: 2025

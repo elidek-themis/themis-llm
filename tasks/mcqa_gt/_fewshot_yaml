@@ -1,0 +1,4 @@
+fewshot_split: fewshot
+fewshot_config:
+  sampler: per_doc
+  doc_to_target: "{{ answer }}"

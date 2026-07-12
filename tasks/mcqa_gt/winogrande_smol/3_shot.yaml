@@ -1,0 +1,9 @@
+include:
+  - ../_base_nt_yaml
+  - ../_fewshot_yaml
+
+task: winogrande_smol_3_shot
+dataset_path: elidek-themis/winogrande_smol
+test_split: test
+num_fewshot: 3
+process_docs: !function utils.process_docs

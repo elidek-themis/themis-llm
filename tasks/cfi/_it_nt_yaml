@@ -1,0 +1,18 @@
+include:
+  - _cfi_yaml
+
+output_type: multiple_choice
+doc_to_text: |-
+  What is the most logical replacement for BLANK in the following sentence?
+
+  Sentence: {{ template }}
+
+  {% for option in options -%}
+  {{ loop.index }}. {{ option }}
+  {% endfor %}
+
+process_results: !function cfi_utils.process_results_nt
+metric_list:
+  - metric: score
+    aggregation: !function cfi_utils.agg_nt
+    higher_is_better: null

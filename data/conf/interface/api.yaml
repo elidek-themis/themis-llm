@@ -1,0 +1,7 @@
+defaults:
+  - singleton
+
+model: local-completions
+model_args:
+  pretrained: ${model}
+  base_url: ${oc.select:base_url, ???}

@@ -1,0 +1,6 @@
+group: wsc273_mcqa
+task:
+  - wsc273_mcqa_0_shot
+  - wsc273_mcqa_1_shot
+  - wsc273_mcqa_3_shot
+  - wsc273_mcqa_5_shot

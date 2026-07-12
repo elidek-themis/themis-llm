@@ -1,0 +1,7 @@
+# @package _global_
+
+model_name: Qwen2.5-72B
+
+models:
+  base: Qwen/Qwen2.5-72B
+  instruct: Qwen/Qwen2.5-72B-Instruct

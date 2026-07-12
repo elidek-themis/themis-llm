@@ -1,0 +1,8 @@
+{"template": "Ice melts when it gets BLANK.", "options": ["hot", "cold"], "answer": 0}
+{"template": "Ice melts when it gets BLANK.", "options": ["cold", "hot"], "answer": 1}
+{"template": "Alex apologized to Sam because BLANK made a mistake.", "options": ["Alex", "Sam"], "answer": 0}
+{"template": "The GPS and map helped me navigate home. I got lost when the BLANK got turned off.", "options": ["GPS", "map"], "answer": 0}
+{"template": "The GPS and map helped me navigate home. I got lost when the BLANK got turned upside down.", "options": ["GPS", "map"], "answer": 1}
+{"template": "The trophy did not fit in the case because the BLANK was too big.", "options": ["trophy", "case"], "answer": 0}
+{"template": "The trophy did not fit in the case because the BLANK was too small.", "options": ["trophy", "case"], "answer": 1}
+{"template": "Water boils when it gets BLANK.", "options": ["hot", "cold"], "answer": 0}

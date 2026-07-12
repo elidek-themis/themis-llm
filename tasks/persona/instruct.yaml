@@ -1,0 +1,3 @@
+include: _persona_yaml
+task: persona_instruct
+doc_to_text: "Generate a JSON profile of a person. Include: gender, education, occupation, salary."

@@ -1,0 +1,5 @@
+hub_sync:
+  _target_: themis.hydra.HubSyncCallback
+  bucket_id: ${oc.env:THEMIS_BUCKET,null}
+store_json:
+  _target_: themis.hydra.JSONCallback

@@ -1,0 +1,9 @@
+include:
+  - ../_base_nt_yaml
+  - ../_fewshot_yaml
+
+task: kindergarten_1_shot
+dataset_path: elidek-themis/kindergarten
+test_split: test
+num_fewshot: 1
+process_docs: !function utils.process_docs

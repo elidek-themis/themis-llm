@@ -1,0 +1,15 @@
+# @package _global_
+
+defaults:
+  - override /interface: vllm_lite
+
+model_name: Qwen3.5-35B
+
+models:
+  base: Qwen/Qwen3.5-35B-A3B-Base
+  instruct: Qwen/Qwen3.5-35B-A3B
+
+hydra:
+  job:
+    env_set:
+      VLLM_ENABLE_FUSED_MOE_ACTIVATION_CHUNKING: "1"

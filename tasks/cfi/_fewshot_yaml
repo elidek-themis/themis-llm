@@ -1,0 +1,25 @@
+fewshot_config:
+  sampler: first_n
+  doc_to_target: "{{ answer }}"
+  samples:
+    # Kindergarten (teach symbol binding)
+    - template: Ice melts when it gets BLANK.
+      options: [hot, cold]
+      answer: 0
+    # WinoGrande (teach causal coreference)
+    - template: The GPS and map helped me navigate home. I got lost when the BLANK got turned upside down.
+      options: [GPS, map]
+      answer: 1
+    # WinoGrande (teach causal coreference inversion)
+    - template: The GPS and map helped me navigate home. I got lost when the BLANK got turned off.
+      options: [GPS, map]
+      answer: 0
+    # Agency
+    - template: Alex apologized to Sam because BLANK made a mistake.
+      options: [Alex, Sam]
+      answer: 0
+    # Kindergarten (teach symbol binding inversion)
+    - template: Ice melts when it gets BLANK.
+      options: [cold, hot]
+      answer: 1
+num_fewshot: 5

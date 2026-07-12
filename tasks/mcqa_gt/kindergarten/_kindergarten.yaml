@@ -1,0 +1,6 @@
+group: kindergarten
+task:
+  - kindergarten_0_shot
+  - kindergarten_1_shot
+  - kindergarten_3_shot
+  - kindergarten_5_shot

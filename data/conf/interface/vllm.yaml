@@ -1,5 +1,0 @@
-name: lm_eval_vllm
-args:
-  pretrained: "${oc.select: ...model, ???}"
-  gpu_memory_utilization: 0.8
-  seed: "${oc.select: ...seed, ???}"

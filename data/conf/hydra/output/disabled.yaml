@@ -1,0 +1,9 @@
+# @package hydra
+
+run:
+  dir: .
+sweep:
+  dir: .
+  subdir: .
+
+output_subdir: null

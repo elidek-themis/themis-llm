@@ -1,0 +1,7 @@
+defaults:
+  - override hydra_logging: custom
+  - override job_logging: custom
+  - override output: custom
+  - override callbacks: store
+  - override env: themis
+output_subdir: null
